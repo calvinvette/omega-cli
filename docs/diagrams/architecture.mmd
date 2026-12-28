@@ -1,0 +1,13 @@
+flowchart LR
+    op([Operator]) --> watch[Watch console]
+    job([Automation]) --> cli[Command line]
+    watch --> shared[Shared dispatcher]
+    cli --> shared
+    shared -->|Authorized actions| core[(Core registry)]
+    shared -->|Request ID| ops[Core operations]
+    shared -->|Scoped cursor| logs[Log stream]
+    cli --> json[Versioned JSON]
+    classDef entry fill:#d6f1ef,stroke:#08776c,color:#102d32
+    classDef remote fill:#e5ecff,stroke:#475ca8,color:#162652
+    class op,job,watch,cli entry
+    class core,ops,logs remote

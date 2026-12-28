@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor User
+    participant CLI as Dispatcher
+    participant Core as Core operations
+    User->>CLI: Restart selected component
+    CLI->>Core: Resolve authorized action and revision
+    Core-->>CLI: Compatible action definition
+    CLI->>Core: Restart with stable request ID
+    Core->>Core: Recheck grant and record request
+    alt Response received
+        Core-->>CLI: Receipt and observed state
+    else Response lost after acceptance
+        CLI->>Core: Look up the original request ID
+        Core-->>CLI: Existing receipt or pending result
+    end
+    CLI-->>User: Operation reference and status

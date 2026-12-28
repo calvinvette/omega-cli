@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant T as Terminal
+    participant W as Watch console
+    participant R as Core registry
+    participant L as Scoped logs
+    W->>R: List authorized components
+    R-->>W: Snapshot and revision
+    W-->>T: Menu keyed by stable IDs
+    T->>W: Follow selected component
+    W->>L: Subscribe with scoped cursor
+    L-->>W: Permitted records and next cursor
+    T->>W: Resize terminal
+    W-->>T: Reflow and retain selection by ID
+    alt Revision gap
+        W->>R: Refresh snapshot before dispatch
+    else Access revoked or action unloaded
+        W->>L: Cancel stream
+        W-->>T: Remove action and select a safe parent
+    end

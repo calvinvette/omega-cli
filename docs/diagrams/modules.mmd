@@ -1,0 +1,13 @@
+flowchart TB
+    cmd[Command parser] --> dispatch[commands / dispatcher]
+    menu[watch / menu] --> dispatch
+    menu --> state[registry / authorized snapshot]
+    dispatch --> state
+    dispatch --> follow[streams / follow cursor]
+    state --> client[Generated Core client]
+    follow --> client
+    dispatch --> result[output / result and diagnostics]
+    result --> stdout[stdout / text or JSON]
+    result --> stderr[stderr / diagnostics]
+    classDef inner fill:#e0f2f1,stroke:#137970,color:#173838
+    class dispatch,state,follow,result inner
